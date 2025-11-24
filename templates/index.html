@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Spam Detector | Machine Learning Project</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <span>SpamShield AI</span>
+            </div>
+            <div class="badge">ML Powered</div>
+        </header>
+
+        <main class="main-content">
+            <div class="hero-section">
+                <h1 class="title">AI Spam Detection</h1>
+                <p class="subtitle">Advanced machine learning model trained on 5,572+ real messages</p>
+
+                <div class="input-section">
+                    <div class="input-group">
+                        <textarea id="messageInput" placeholder="Paste or type your email/SMS message here..." rows="4"></textarea>
+                        <div class="input-footer">
+                            <span id="charCount">0 characters</span>
+                            <button id="analyzeBtn" class="analyze-btn">
+                                <i class="fas fa-search"></i>
+                                Analyze for Spam
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="examples">
+                    <p>Try these examples:</p>
+                    <div class="example-buttons">
+                        <button class="example-btn" data-message="Free pizza for students today only!">Free Offer</button>
+                        <button class="example-btn" data-message="Meeting tomorrow at 3 PM in conference room!">Meeting Reminder</button>
+                        <button class="example-btn" data-message="You won a ₹1000 gift card! Click to claim">Prize Notification</button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="resultsSection" class="results-section hidden">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3>Analysis Result</h3>
+                        <div id="resultIcon" class="result-icon"></div>
+                    </div>
+
+                    <div id="predictionResult" class="prediction-result"></div>
+
+                    <div class="confidence-meter">
+                        <div class="confidence-header">
+                            <span>Confidence Level</span>
+                            <span id="confidenceValue">0%</span>
+                        </div>
+                        <div class="meter-bar">
+                            <div id="confidenceBar" class="meter-fill"></div>
+                        </div>
+                    </div>
+
+                    <div class="probability-cards">
+                        <div class="prob-card spam-prob">
+                            <div class="prob-header">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Spam Probability</span>
+                            </div>
+                            <div id="spamProb" class="prob-value">0%</div>
+                            <div class="prob-bar">
+                                <div id="spamBar" class="prob-bar-fill"></div>
+                            </div>
+                        </div>
+
+                        <div class="prob-card ham-prob">
+                            <div class="prob-header">
+                                <i class="fas fa-check-circle"></i>
+                                <span>Legitimate Probability</span>
+                            </div>
+                            <div id="hamProb" class="prob-value">0%</div>
+                            <div class="prob-bar">
+                                <div id="hamBar" class="prob-bar-fill"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analyzed-message">
+                        <label>Analyzed Message:</label>
+                        <div id="messagePreview" class="message-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Machine Learning Project • Spam Classification • Trained on Real SMS Data</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
